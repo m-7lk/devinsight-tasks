@@ -32,7 +32,7 @@
 - **Status Update & Persistence:**
   ![Status Update](WhatsApp%20Image%202026-12-25%20at%204.29.09%20PM%20%281%29.jpeg)
 
-## Week 5 ? Issue-Category Classifier
+## Week 5 — Issue-Category Classifier
 - Student: Malak Ahmad Taleb Ahmad (`m-7lk`)
 - Folder: [ml/](ml/) | Report: [ml/REPORT.md](ml/REPORT.md)
 - Run: `python ml\train_tfidf_np.py` (fallback used because Windows Application Control blocks `scikit-learn` DLLs)
