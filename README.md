@@ -42,3 +42,9 @@
 - Student: Malak Ahmad Taleb Ahmad (`m-7lk`)
 - Folder: [ml/](ml/) | Report: [ml/REPORT.md](ml/REPORT.md)
 - Run: `python ml\train_tfidf_np.py` (fallback used because Windows Application Control blocks `scikit-learn` DLLs)
+## Week 6 Notes
+- **Student:** Malak Ahmad Taleb Ahmad (ملاك أحمد طالب أحمد) — ID: `202320504` — Irbid National University
+- **Security:** Argon2 password hashing, 64-character `SECRET_KEY`, and `.env` excluded via `.gitignore`.
+- **ML / AI Fallback (`numpy`):** Windows Application Control blocks `scikit-learn` in this environment, so `IssuePredictor` and token similarity (`cosine_similarity_tokens`) use a `numpy`-based fallback.
+- **Merged PRs:** `feat/secure-foundation` (#4) and `feat/ai-insights` (#5) into `master`, tagged as `week-6`.
+- 
