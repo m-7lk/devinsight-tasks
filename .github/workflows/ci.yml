@@ -1,4 +1,4 @@
-﻿name: CI
+name: CI
 
 on:
   push:
@@ -21,7 +21,7 @@ jobs:
             grep -v -i "scikit-learn" requirements.txt > /tmp/req_ci.txt || true
             pip install -r /tmp/req_ci.txt
           fi
-          pip install pytest httpx numpy
+          pip install pytest httpx numpy jinja2
       - name: Run tests
         env:
           PYTHONPATH: .
