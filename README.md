@@ -59,3 +59,18 @@
   pip install -r requirements.txt
   pytest
   uvicorn app.main:app --reload
+
+## Week 08 — Capstone, Defect Log & Evidence
+
+- **Student:** ملاك أحمد طالب أحمد (Malak Ahmad Taleb Ahmad) — ID: `202320504`
+- **GitHub Username:** `m-7lk` | **Branch:** `master` | **Tag:** `week-08` | **Commit:** `303addb`
+- **Live App (UI):** https://devinsight-tasks-production.up.railway.app/ui
+- **API Docs:** https://devinsight-tasks-production.up.railway.app/docs
+- **Test Summary:** `pytest` passed (`4 passed, 1 warning`) — see [docs/test_report.md](docs/test_report.md)
+- **Capstone Docs:**
+  - [docs/defect_log.md](docs/defect_log.md)
+  - [docs/deployment.md](docs/deployment.md)
+  - [docs/architecture.md](docs/architecture.md)
+  - [docs/api.md](docs/api.md)
+  - [docs/evidence/](docs/evidence/)
+- **Security Note:** Neon DB password rotation and Railway `DATABASE_URL` update are scheduled after evaluation.
