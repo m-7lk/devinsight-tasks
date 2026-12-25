@@ -24,3 +24,10 @@
 - Added Jinja2 templates (`templates/base.html`, `templates/index.html`, `templates/detail.html`).
 - Verified full CRUD operations (create, read, search/filter, update status/priority, delete) with SQLite persistence in `devinsight.db`.
 - Run server: `python -m uvicorn backend.main:app --reload`
+- ### Week 4 Screenshots
+- **Create, Filter & List (`/ui`):**
+  ![Create, Filter & List](WhatsApp%20Image%202026-12-25%20at%204.19.01%20PM%20%281%29.jpeg)
+- **Issue Detail & Edit (`/ui/issues/1`):**
+  ![Issue Detail & Edit](WhatsApp%20Image%202026-12-25%20at%204.27.20%20PM%20%281%29.jpeg)
+- **Status Update & Persistence:**
+  ![Status Update](WhatsApp%20Image%202026-12-25%20at%204.29.09%20PM%20%281%29.jpeg)
