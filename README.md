@@ -30,6 +30,12 @@
 - **Issue Detail & Edit (`/ui/issues/1`):**
   ![Issue Detail & Edit](WhatsApp%20Image%202026-12-25%20at%204.27.20%20PM%20%281%29.jpeg)
 - **Status Update & Persistence:**
+- ## Week 6 Notes
+- **Student:** Malak Ahmad Taleb Ahmad (ملاك أحمد طالب أحمد) — ID: `202320504` — Irbid National University
+- **Security:** Argon2 password hashing, 64-character `SECRET_KEY`, and `.env` excluded via `.gitignore`.
+- **ML / AI Fallback (`numpy`):** Windows Application Control blocks `scikit-learn` in this environment, so `IssuePredictor` and token similarity (`cosine_similarity_tokens`) use a `numpy`-based fallback.
+- **Merged PRs:** `feat/secure-foundation` (#4) and `feat/ai-insights` (#5) into `master`, tagged as `week-6`.
+- 
   ![Status Update](WhatsApp%20Image%202026-12-25%20at%204.29.09%20PM%20%281%29.jpeg)
 
 ## Week 5 — Issue-Category Classifier
