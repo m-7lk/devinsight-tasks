@@ -5,3 +5,6 @@ pydantic-settings
 argon2-cffi
 PyJWT
 numpy
+
+jinja2
+psycopg2-binary
