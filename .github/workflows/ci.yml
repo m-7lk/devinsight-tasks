@@ -21,7 +21,7 @@ jobs:
             grep -v -i "scikit-learn" requirements.txt > /tmp/req_ci.txt || true
             pip install -r /tmp/req_ci.txt
           fi
-          pip install pytest httpx httpx-ws numpy
+          pip install pytest httpx numpy
       - name: Run tests
         env:
           PYTHONPATH: .
