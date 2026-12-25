@@ -1,3 +1,7 @@
-fastapi
+﻿fastapi
 uvicorn
 sqlalchemy
+pydantic-settings
+argon2-cffi
+PyJWT
+numpy
