@@ -1,0 +1,4 @@
+id,group_id,text,category,source_license,predicted
+13,g11,Connection pool timeout under load,backend,synthetic-course-sample,ui
+19,g17,Session rollback on failed commit,backend,synthetic-course-sample,ui
+24,g22,List API docs endpoint and examples,docs,synthetic-course-sample,ui

@@ -1,0 +1,40 @@
+{
+  "seed": 42,
+  "model_type": "numpy-tfidf-logreg-fallback",
+  "blocked_dependency_note": "scikit-learn sparsefuncs_fast blocked by Windows Application Control policy",
+  "splits": {
+    "train": 15,
+    "val": 3,
+    "test": 6
+  },
+  "majority_class": "ui",
+  "val_accuracy": 0.3333333333333333,
+  "baseline_test_accuracy": 0.16666666666666666,
+  "test_accuracy": 0.5,
+  "per_class_test": {
+    "backend": {
+      "precision": 1.0,
+      "recall": 0.3333,
+      "f1": 0.5,
+      "support": 3
+    },
+    "bug": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+    },
+    "docs": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667,
+      "support": 2
+    },
+    "ui": {
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4,
+      "support": 1
+    }
+  }
+}

@@ -1,0 +1,25 @@
+﻿id,group_id,text,category,source_license
+1,g1,"Fix UI layout on mobile screen",ui,synthetic-course-sample
+2,g1,"Mobile UI layout broken on small screen",ui,synthetic-course-sample
+3,g2,"SQLite database returns 500 error on save",backend,synthetic-course-sample
+4,g2,"Database 500 error when saving new issue",backend,synthetic-course-sample
+5,g3,"Add README instructions for running server",docs,synthetic-course-sample
+6,g4,"Button click does not filter issues by status",bug,synthetic-course-sample
+7,g5,"Navbar overlaps API Docs link in Bootstrap",ui,synthetic-course-sample
+8,g6,"Validation error 422 when title is empty",backend,synthetic-course-sample
+9,g7,"Update Week 4 screenshots links in docs",docs,synthetic-course-sample
+10,g8,"App crashes after editing issue status",bug,synthetic-course-sample
+11,g9,"Filter dropdown resets after page reload",bug,synthetic-course-sample
+12,g10,"Document collaborator invite steps",docs,synthetic-course-sample
+13,g11,"Connection pool timeout under load",backend,synthetic-course-sample
+14,g12,"Align action buttons inside issues table",ui,synthetic-course-sample
+15,g13,"Return 404 for unknown issue id",backend,synthetic-course-sample
+16,g14,"Explain git pull and restore in README",docs,synthetic-course-sample
+17,g15,"Search box ignores uppercase letters",bug,synthetic-course-sample
+18,g16,"Fix dark mode contrast on form labels",ui,synthetic-course-sample
+19,g17,"Session rollback on failed commit",backend,synthetic-course-sample
+20,g18,"Add seed and metrics notes to report",docs,synthetic-course-sample
+21,g19,"Delete confirmation modal does not close",bug,synthetic-course-sample
+22,g20,"Card padding looks cramped on tablet",ui,synthetic-course-sample
+23,g21,"Pydantic rejects extra unknown fields",backend,synthetic-course-sample
+24,g22,"List API docs endpoint and examples",docs,synthetic-course-sample
