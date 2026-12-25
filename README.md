@@ -18,3 +18,9 @@
 - Verified data persistence in `devinsight.db` across server restarts.
 - Run server:
   `python -m uvicorn backend.main:app --reload`
+  ## Week 4: Jinja2 & Bootstrap Web UI
+
+- Implemented server-rendered UI routes (`/ui` and `/ui/issues/{issue_id}`) in `backend/main.py`.
+- Added Jinja2 templates (`templates/base.html`, `templates/index.html`, `templates/detail.html`).
+- Verified full CRUD operations (create, read, search/filter, update status/priority, delete) with SQLite persistence in `devinsight.db`.
+- Run server: `python -m uvicorn backend.main:app --reload`
