@@ -8,3 +8,4 @@ numpy
 
 jinja2
 psycopg2-binary
+psycopg[binary]
