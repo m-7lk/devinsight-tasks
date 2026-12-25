@@ -42,3 +42,20 @@
 - **ML / AI Fallback (`numpy`):** Windows Application Control blocks `scikit-learn` in this environment, so `IssuePredictor` and token similarity (`cosine_similarity_tokens`) use a `numpy`-based fallback.
 - **Merged PRs:** `feat/secure-foundation` (#4) and `feat/ai-insights` (#5) into `master`, tagged as `week-6`.
 - 
+## Week 07 — Testing & Free Deployment
+
+- **Student:** ملاك أحمد طالب أحمد (Malak Ahmad Taleb Ahmad) — ID: `202320504`
+- **GitHub Username:** `m-7lk`
+- **Live App (UI):** https://devinsight-tasks-production.up.railway.app/ui
+- **API Docs:** https://devinsight-tasks-production.up.railway.app/docs
+- **Repository:** https://github.com/m-7lk/devinsight-tasks (branch: `master`, latest CI commit: `7ee82e2`)
+
+### Deployment & Persistence Notes
+- **Hosting Choice:** Deployed on **Railway** (free approach) instead of Render Free, connected to **Neon PostgreSQL** for persistent storage.
+- **Cold Start & Redeploy:** The service may sleep/cold-start when idle, and records created via `/ui` or `/docs` remain persisted in Neon after redeployment.
+- **CI/CD:** GitHub Actions runs `pytest` checks on pushes/PRs (with `jinja2` included for UI template rendering).
+- **Run Locally:**
+  ```bash
+  pip install -r requirements.txt
+  pytest
+  uvicorn app.main:app --reload
