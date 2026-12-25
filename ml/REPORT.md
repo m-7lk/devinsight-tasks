@@ -1,24 +1,49 @@
-﻿# Week 5 — Issue-Category Classifier & Evaluation Report
+# Week 5 ? Issue-Category Classifier & Evaluation Report
 
 - **Student:** Malak Ahmad Taleb Ahmad (`m-7lk`)
 - **Repository:** `m-7lk/devinsight-tasks` (`master`)
 - **Seed:** `42`
 - **Dataset:** `ml/data/issues_dataset.csv` (synthetic course sample, no PII)
 
-## Categories & Labeling Rules
-- `ui`: layout, CSS, Bootstrap, responsiveness, visual alignment.
-- `backend`: API, database/SQLite, validation errors (`422`/`404`/`500`), sessions.
-- `bug`: broken behavior, crashes, state resets, case-sensitivity defects.
-- `docs`: README, setup instructions, screenshots, reports, collaborator notes.
+## Results Summary
+- **Splits:** {'train': 15, 'val': 3, 'test': 6}
+- **Majority-class baseline test accuracy:** 0.16666666666666666
+- **Model test accuracy:** 0.5
 
-## Leakage Prevention & Split
-- Grouped split by `group_id` so duplicate/near-identical reports stay in the same partition (`train`, `val`, `test`).
-- TF-IDF vocabulary, IDF weights, and classifier parameters are fit strictly on `train`.
+## Per-Class Test Metrics
+```json
+{
+  "backend": {
+    "precision": 1.0,
+    "recall": 0.3333,
+    "f1": 0.5,
+    "support": 3
+  },
+  "bug": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 0
+  },
+  "docs": {
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6667,
+    "support": 2
+  },
+  "ui": {
+    "precision": 0.25,
+    "recall": 1.0,
+    "f1": 0.4,
+    "support": 1
+  }
+}
+```
 
-## Environment Note
-- `scikit-learn` import failed on this machine due to Windows Application Control blocking `sklearn/utils/_sparsefuncs_fast*.pyd`.
-- Executed the documented reproducible fallback `ml/train_tfidf_np.py` using `numpy` and `pandas`.
+## Environment Limitation
+- `scikit-learn` failed to import due to Windows Application Control blocking `sklearn/utils/_sparsefuncs_fast*.pyd`.
+- Used the reproducible fallback `ml/train_tfidf_np.py` (TF-IDF + multi-class Logistic Regression in NumPy) with `group_id` split to prevent leakage.
 
-## Results & Error Analysis
-- Check `ml/artifacts/metrics.json` for exact accuracy, precision, recall, F1, and baseline comparison.
-- Inspect `ml/artifacts/test_errors.csv` for misclassified test items and document dataset size limitations.
+## Error Analysis
+- **Misclassified test count:** 3
+- Small synthetic dataset size limits generalization; expand labeled examples before production integration.
