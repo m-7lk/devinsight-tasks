@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block content %}
+  <div id="alertBox"></div>
+
+  <div class="card mb-4">
+    <div class="card-header">Create New Issue</div>
+    <div class="card-body">
+      <form id="createForm" class="row g-2">
+        <div class="col-md-4">
+          <label class="form-label" for="titleInput">Title</label>
+          <input id="titleInput" class="form-control" required minlength="3">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="priorityInput">Priority</label>
+          <select id="priorityInput" class="form-select">
+            <option value="low">low</option>
+            <option value="medium" selected>medium</option>
+            <option value="high">high</option>
+          </select>
+        </div>
+        <div class="col-md-5">
+          <label class="form-label" for="descInput">Description</label>
+          <input id="descInput" class="form-control">
+        </div>
+        <div class="col-12">
+          <button class="btn btn-primary" type="submit">Add Issue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body row g-2">
+      <div class="col-md-5">
+        <input id="searchInput" class="form-control" placeholder="Search...">
+      </div>
+      <div class="col-md-3">
+        <select id="statusFilter" class="form-select">
+          <option value="">All Statuses</option>
+          <option value="open">open</option>
+          <option value="in_progress">in_progress</option>
+          <option value="closed">closed</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select id="priorityFilter" class="form-select">
+          <option value="">All Priorities</option>
+          <option value="low">low</option>
+          <option value="medium">medium</option>
+          <option value="high">high</option>
+        </select>
+      </div>
+      <div class="col-md-2 d-grid">
+        <button id="filterBtn" class="btn btn-secondary" type="button">Filter</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive bg-white border rounded">
+    <table class="table table-striped mb-0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Priority</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="issuesBody"></tbody>
+    </table>
+  </div>
+
+<script>
+const alertBox = document.getElementById("alertBox");
+function showAlert(msg, type = "info") {
+  alertBox.innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
+}
+
+async function loadIssues() {
+  const params = new URLSearchParams();
+  const q = document.getElementById("searchInput").value.trim();
+  const st = document.getElementById("statusFilter").value;
+  const pr = document.getElementById("priorityFilter").value;
+  if (q) params.set("search", q);
+  if (st) params.set("status", st);
+  if (pr) params.set("priority", pr);
+
+  const res = await fetch("/issues?" + params.toString());
+  const tbody = document.getElementById("issuesBody");
+  if (!res.ok) {
+    tbody.innerHTML = `<tr><td colspan="5" class="text-danger text-center">Error ${res.status}</td></tr>`;
+    return;
+  }
+  const data = await res.json();
+  if (!data.length) {
+    tbody.innerHTML = `<tr><td colspan="5" class="text-muted text-center">No issues found.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = data.map(item => `
+    <tr>
+      <td>${item.id}</td>
+      <td><a href="/ui/issues/${item.id}">${item.title}</a></td>
+      <td>${item.status}</td>
+      <td>${item.priority}</td>
+      <td>
+        <button class="btn btn-sm btn-outline-success" onclick="quickStatus(${item.id}, 'closed')">Close</button>
+        <button class="btn btn-sm btn-outline-danger" onclick="removeIssue(${item.id})">Delete</button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+document.getElementById("createForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const res = await fetch("/issues", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      title: document.getElementById("titleInput").value.trim(),
+      description: document.getElementById("descInput").value.trim(),
+      priority: document.getElementById("priorityInput").value
+    })
+  });
+  if (res.ok) {
+    e.target.reset();
+    showAlert("Created!", "success");
+    loadIssues();
+  } else {
+    showAlert("Error " + res.status, "danger");
+  }
+});
+
+async function quickStatus(id, newStatus) {
+  const res = await fetch(`/issues/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status: newStatus })
+  });
+  if (res.ok) {
+    showAlert("Updated!", "success");
+    loadIssues();
+  }
+}
+
+async function removeIssue(id) {
+  const res = await fetch(`/issues/${id}`, { method: "DELETE" });
+  if (res.ok) {
+    showAlert("Deleted!", "warning");
+    loadIssues();
+  }
+}
+
+document.getElementById("filterBtn").addEventListener("click", loadIssues);
+loadIssues();
+</script>
+{% endblock %}
+

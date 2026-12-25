@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+  <a href="/ui" class="btn btn-link mb-3">&larr; Back</a>
+  <div id="msg"></div>
+  <div class="card">
+    <div class="card-header">Issue #{{ issue_id }}</div>
+    <div class="card-body">
+      <div class="mb-3">
+        <label class="form-label" for="titleEdit">Title</label>
+        <input id="titleEdit" class="form-control">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="descEdit">Description</label>
+        <textarea id="descEdit" class="form-control" rows="3"></textarea>
+      </div>
+      <div class="row g-2 mb-3">
+        <div class="col-md-6">
+          <label class="form-label" for="statusEdit">Status</label>
+          <select id="statusEdit" class="form-select">
+            <option value="open">open</option>
+            <option value="in_progress">in_progress</option>
+            <option value="closed">closed</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="priorityEdit">Priority</label>
+          <select id="priorityEdit" class="form-select">
+            <option value="low">low</option>
+            <option value="medium">medium</option>
+            <option value="high">high</option>
+          </select>
+        </div>
+      </div>
+      <button id="saveBtn" class="btn btn-primary" type="button">Save</button>
+    </div>
+  </div>
+
+<script>
+const issueId = { issue_id };
+const msg = document.getElementById("msg");
+
+async function loadDetail() {
+  const res = await fetch(`/issues/${issueId}`);
+  if (!res.ok) {
+    msg.innerHTML = `<div class="alert alert-danger">Not found (${res.status})</div>`;
+    return;
+  }
+  const d = await res.json();
+  document.getElementById("titleEdit").value = d.title || "";
+  document.getElementById("descEdit").value = d.description || "";
+  document.getElementById("statusEdit").value = d.status || "open";
+  document.getElementById("priorityEdit").value = d.priority || "medium";
+}
+
+document.getElementById("saveBtn").addEventListener("click", async () => {
+  const res = await fetch(`/issues/${issueId}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      title: document.getElementById("titleEdit").value.trim(),
+      description: document.getElementById("descEdit").value.trim(),
+      status: document.getElementById("statusEdit").value,
+      priority: document.getElementById("priorityEdit").value
+    })
+  });
+  msg.innerHTML = res.ok
+    ? `<div class="alert alert-success">Saved!</div>`
+    : `<div class="alert alert-danger">Failed (${res.status})</div>`;
+});
+loadDetail();
+</script>
+{% endblock %}

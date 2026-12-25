@@ -1,6 +1,9 @@
+from pathlib import Path
 from typing import List, Optional
 
-from fastapi import Depends, FastAPI, HTTPException, Query, status
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, status
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 
 from backend import crud, models, schemas
@@ -12,8 +15,11 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(
     title="DevInsight AI Lite API",
     description="Persistent issue-management backend using FastAPI, SQLAlchemy, and SQLite.",
-    version="0.3.0",
+    version="0.4.0",
 )
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
 
 @app.get("/")
@@ -22,9 +28,26 @@ def root():
         "service": "DevInsight AI Lite API",
         "status": "running",
         "docs": "/docs",
+        "ui": "/ui",
     }
 
 
+@app.get("/ui", response_class=HTMLResponse)
+def ui_home(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={"title": "DevInsight AI Lite - Issues"},
+    )
+
+
+@app.get("/ui/issues/{issue_id}", response_class=HTMLResponse)
+def ui_issue_detail(request: Request, issue_id: int):
+    return templates.TemplateResponse(
+        request=request,
+        name="detail.html",
+        context={"title": f"Issue #{issue_id}", "issue_id": issue_id},
+    )
 @app.post(
     "/issues",
     response_model=schemas.IssueResponse,
